@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="uz" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axborot Xavfsizligi va Kiber-Himoya — Master Class</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #cbd5e1 100%);
+        }
+        .dark body {
+            background: linear-gradient(135deg, #090d16 0%, #0f172a 50%, #030712 100%);
+        }
+        /* Custom scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 20px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 20px;
+        }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(71, 85, 105, 0.5);
+        }
+        
+        /* Premium Watermark */
+        .watermark-bg {
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='250' height='250' viewBox='0 0 250 250'><text fill='rgba(100, 116, 139, 0.015)' font-size='10' font-family='sans-serif' x='20' y='120' transform='rotate(-30 20 120)'>@yomonboIa | @yovvoyiroq</text></svg>");
+        }
+        .dark .watermark-bg {
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='250' height='250' viewBox='0 0 250 250'><text fill='rgba(255, 255, 255, 0.01)' font-size='10' font-family='sans-serif' x='20' y='120' transform='rotate(-30 20 120)'>@yomonboIa | @yovvoyiroq</text></svg>");
+        }
+
+        /* Glassmorphism Styles (Frosted High-Transparency iOS 26 / HyperOS 3 style) */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 40px -10px rgba(15, 23, 42, 0.03);
+        }
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.4);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        /* Shining Glass Effect Keyframes */
+        @keyframes sweep {
+            0% { left: -150%; }
+            50% { left: 150%; }
+            100% { left: 150%; }
+        }
+        .shining-glass {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.04);
+        }
+        .dark .shining-glass {
+            background: rgba(15, 23, 42, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.3);
+        }
+        .shining-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.75) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-25deg);
+            animation: sweep 3.5s infinite ease-in-out;
+        }
+
+        @keyframes scaleUp {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-scale-up {
+            animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-full flex flex-col watermark-bg transition-colors duration-500 overflow-x-hidden text-slate-800">
+
+    <header class="sticky top-0 z-40 bg-white/40 dark:bg-slate-950/30 backdrop-blur-md border-b border-white/50 dark:border-slate-900/40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            
+            <!-- Logo & Brand Name -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white/75 dark:bg-slate-900/50 rounded-2xl flex items-center justify-center border border-white/60 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-sm">
+                    <i class="fa-solid fa-shield-halved text-lg text-indigo-500 animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="text-xs sm:text-sm md:text-base font-black tracking-tight text-slate-800 dark:text-white leading-tight">Axborot Xavfsizligi va Himoya</h1>
+                    <p class="text-[9px] sm:text-[10px] font-bold text-slate-500 dark:text-slate-400">Cyber Threat Defense Lab • 60 ta Savol</p>
+                </div>
+            </div>
+
+            <!-- Premium Navigation Actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Glowing Telegram Channel Link button with Shining Glass Effect -->
+                <a href="https://t.me/yovvoyiroq" target="_blank" class="shining-glass inline-flex items-center gap-1.5 px-3 py-2 text-slate-800 dark:text-white rounded-2xl text-[10px] sm:text-xs font-extrabold transition-all duration-200 active:scale-95">
+                    <i class="fa-brands fa-telegram text-sm text-sky-500"></i>
+                    <span>Kanal: <span class="text-indigo-600 dark:text-indigo-400">@yovvoyiroq</span></span>
+                </a>
+
+                <!-- Theme Toggle -->
+                <button id="themeToggleBtn" onclick="toggleTheme()" class="w-9 h-9 flex items-center justify-center bg-white/50 dark:bg-slate-900/40 border border-white/40 dark:border-slate-800/40 hover:bg-white/70 dark:hover:bg-slate-800/60 rounded-2xl text-slate-600 dark:text-slate-300 transition-all duration-200 active:scale-90">
+                    <i id="themeIcon" class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- FLOATING CORNER CONTACT BADGE -->
+    <div class="fixed bottom-4 right-4 z-50 opacity-80 hover:opacity-100 transition-all duration-200">
+        <a href="https://t.me/yomonboIa" target="_blank" class="glass-panel px-4 py-2.5 rounded-full text-[11px] font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-2 shadow-lg border border-white/45 hover:scale-105 transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Aloqa: @yomonboIa</span>
+        </a>
+    </div>
+
+    <!-- MAIN APP WRAPPER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6 relative">
+
+        <!-- LEFT SIDEBAR -->
+        <section class="w-full lg:w-80 flex flex-col gap-5 shrink-0">
+            
+            <!-- PROGRESS & STATISTICS -->
+            <div class="glass-panel rounded-3xl p-5 transition-all duration-300">
+                <h2 class="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-3.5 flex items-center justify-between">
+                    <span>Tahdidlarni monitoring qilish</span>
+                    <i class="fa-solid fa-chart-line text-slate-400"></i>
+                </h2>
+                
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div class="bg-emerald-500/5 dark:bg-emerald-500/10 p-3 rounded-2xl border border-emerald-500/10 dark:border-emerald-500/20 text-center">
+                        <p class="text-[9px] text-emerald-600 dark:text-emerald-400 font-extrabold uppercase">To'g'ri</p>
+                        <p id="correctCountText" class="text-xl font-black text-emerald-600 dark:text-emerald-400">0</p>
+                    </div>
+                    <div class="bg-rose-500/5 dark:bg-rose-500/10 p-3 rounded-2xl border border-rose-500/10 dark:border-rose-500/20 text-center">
+                        <p class="text-[9px] text-rose-600 dark:text-rose-400 font-extrabold uppercase">Xato</p>
+                        <p id="wrongCountText" class="text-xl font-black text-rose-600 dark:text-rose-400">0</p>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div>
+                    <div class="flex justify-between text-xs font-extrabold text-slate-600 dark:text-slate-300 mb-1.5">
+                        <span>Himoyalanganlik darajasi:</span>
+                        <span id="progressBarPercentage" class="font-black text-indigo-600 dark:text-indigo-400">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden border border-white/40">
+                        <div id="progressBarFill" class="h-full bg-slate-700 dark:bg-slate-200 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] text-slate-500 dark:text-slate-400 font-bold mt-2.5">
+                        <span id="answeredRatioText">Bajarildi: 0 / 60</span>
+                        <span id="bookmarkCountText">Tanlanganlar: 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTROLS & CONFIGURATION -->
+            <div class="glass-panel rounded-3xl p-5 transition-all duration-300 flex flex-col gap-4">
+                <h2 class="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 flex items-center justify-between">
+                    <span>Sozlamalar</span>
+                    <i class="fa-solid fa-sliders text-slate-400"></i>
+                </h2>
+
+                <!-- Mode Switcher -->
+                <div class="flex bg-slate-200/50 dark:bg-slate-900/50 p-1 rounded-2xl border border-white/20 dark:border-slate-850">
+                    <button id="modeStudyBtn" onclick="changeQuizMode('study')" class="flex-1 py-2 text-xs font-black rounded-xl transition-all duration-300 bg-white dark:bg-slate-800 text-slate-800 dark:text-white shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
+                        O'rganish
+                    </button>
+                    <button id="modeExamBtn" onclick="changeQuizMode('exam')" class="flex-1 py-2 text-xs font-bold rounded-xl transition-all duration-300 text-slate-500 dark:text-slate-400">
+                        Imtihon
+                    </button>
+                </div>
+
+                <!-- Exam Timer -->
+                <div id="examTimerContainer" class="hidden">
+                    <div class="bg-rose-500/10 dark:bg-rose-500/15 border border-rose-500/20 rounded-2xl p-3 flex items-center justify-between text-rose-700 dark:text-rose-400">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-hourglass-half animate-spin text-xs"></i>
+                            <span class="text-xs font-black uppercase">Qolgan vaqt:</span>
+                        </div>
+                        <span id="examTimerText" class="font-mono text-sm font-black">60:00</span>
+                    </div>
+                </div>
+
+                <!-- Category Filter -->
+                <div>
+                    <label class="block text-[9px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Mavzular filtri:</label>
+                    <select id="categoryFilter" onchange="filterQuestions()" class="w-full bg-white/50 dark:bg-slate-900/40 border border-white/35 dark:border-slate-800/40 rounded-xl p-2.5 text-xs font-extrabold focus:outline-none focus:ring-1 focus:ring-indigo-400 text-slate-700 dark:text-slate-300">
+                        <option value="all">Barcha mavzular (60 ta savol)</option>
+                        <option value="methods">Hujum turlari va usullari</option>
+                        <option value="cryptography">Kriptografiya va Shifrlash</option>
+                        <option value="networks">Tarmoq xavfsizligi va Protokollar</option>
+                        <option value="legal">Huquqiy va normativ hujjatlar</option>
+                        <option value="bookmarked">Saqlangan qiyin savollar (★)</option>
+                    </select>
+                </div>
+
+                <!-- Search Input -->
+                <div>
+                    <label class="block text-[9px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Savollardan izlash:</label>
+                    <div class="relative">
+                        <input id="searchInput" oninput="filterQuestions()" type="text" placeholder="Kalit so'zni yozing..." class="w-full bg-white/50 dark:bg-slate-900/40 border border-white/35 dark:border-slate-800/40 rounded-xl pl-9 pr-4 py-2.5 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-indigo-400 text-slate-700 dark:text-slate-300">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-[11px] text-slate-400"></i>
+                    </div>
+                </div>
+
+                <!-- Reset and Shuffle Controls -->
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="shuffleCurrentQuestions()" class="p-2.5 bg-white/40 hover:bg-white/70 dark:bg-slate-900/30 dark:hover:bg-slate-800/40 border border-white/30 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-extrabold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-shuffle text-[10px]"></i>
+                        Aralashtirish
+                    </button>
+                    <button onclick="resetQuizState()" class="p-2.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/20 font-extrabold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-arrow-rotate-left text-[10px]"></i>
+                        Tozalash
+                    </button>
+                </div>
+            </div>
+
+            <!-- QUESTIONS NAVIGATION MAP -->
+            <div class="glass-panel rounded-3xl p-5 transition-all duration-300 flex flex-col flex-1 min-h-[220px] lg:max-h-[350px]">
+                <h2 class="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-3 flex items-center justify-between">
+                    <span>Savollar xaritasi</span>
+                    <span id="filteredCountBadge" class="text-[10px] bg-slate-200 dark:bg-slate-800 px-2.5 py-0.5 rounded-full font-black text-slate-600 dark:text-slate-300">60/60</span>
+                </h2>
+                
+                <div class="flex flex-wrap gap-x-2 gap-y-1 text-[9px] text-slate-450 font-bold mb-3">
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 bg-white/50 dark:bg-slate-800 rounded border border-white/45"></span> Ochiq</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 bg-emerald-500 rounded"></span> To'g'ri</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 bg-rose-500 rounded"></span> Xato</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 bg-amber-500 rounded"></span> Yechilgan</span>
+                </div>
+
+                <div id="questionsMapContainer" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 overflow-y-auto flex-1 pr-1 custom-scrollbar">
+                    <!-- Dynamic indicators injected here -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- RIGHT WORKPLACE (INTERACTIVE CORE EMBEDDED DIAGNOSTICS & SCRATCHPAD) -->
+        <section class="flex-1 flex flex-col lg:flex-row gap-5">
+            
+            <!-- LEFT COLUMN: ACTIVE TEST COMPONENT -->
+            <div class="flex-1 flex flex-col gap-5 min-w-0">
+                <!-- CURRENT QUESTION CONTAINER -->
+                <div class="glass-panel rounded-[32px] p-6 sm:p-8 transition-all duration-300 flex flex-col gap-6 relative overflow-hidden">
+                    <div class="absolute inset-0 watermark-bg opacity-[0.05] pointer-events-none"></div>
+
+                    <!-- Question Header -->
+                    <div class="flex items-center justify-between gap-3 z-10">
+                        <div class="flex items-center gap-2">
+                            <span id="questionIndexBadge" class="px-3.5 py-1 bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 text-xs font-black rounded-full">SAVOL 1</span>
+                            <span id="questionSourceBadge" class="px-3.5 py-1 bg-white/50 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 text-[10px] font-bold rounded-full max-w-[150px] sm:max-w-[300px] truncate border border-white/20">Mavzu</span>
+                        </div>
+                        <button id="bookmarkBtn" onclick="toggleBookmarkActiveQuestion()" class="w-9 h-9 flex items-center justify-center rounded-xl hover:bg-white/50 dark:hover:bg-slate-800/40 text-slate-400 dark:text-slate-500 transition-all active:scale-90">
+                            <i class="fa-solid fa-star text-base"></i>
+                        </button>
+                    </div>
+
+                    <!-- Question Text -->
+                    <div class="z-10">
+                        <h3 id="questionTextDisplay" class="text-sm sm:text-base font-extrabold text-slate-850 dark:text-white leading-relaxed bg-white/35 dark:bg-slate-900/20 p-4 rounded-2xl border border-white/35 dark:border-slate-800/50">
+                            ...
+                        </h3>
+                    </div>
+
+                    <!-- Options List Container -->
+                    <div id="optionsListContainer" class="flex flex-col gap-3 z-10">
+                        <!-- Dynamic shuffled options will be loaded here -->
+                    </div>
+
+                    <!-- Navigation Controls -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/25 dark:border-slate-850 pt-5 mt-4 z-10">
+                        <div class="flex gap-2 w-full sm:w-auto">
+                            <button id="prevBtn" onclick="navigateToQuestion(-1)" class="flex-1 sm:flex-initial px-5 py-3 border border-white/30 dark:border-slate-800 rounded-xl hover:bg-white/40 dark:hover:bg-slate-800/30 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all text-slate-700 dark:text-slate-300">
+                                <i class="fa-solid fa-arrow-left"></i> Oldingisi
+                            </button>
+                            <button id="nextBtn" onclick="navigateToQuestion(1)" class="flex-1 sm:flex-initial px-5 py-3 bg-white/60 dark:bg-slate-800/40 hover:bg-white/80 dark:hover:bg-slate-850/55 border border-white/45 dark:border-slate-800 text-slate-850 dark:text-white font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all">
+                                Keyingisi <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Finish Exam Action -->
+                        <div class="w-full sm:w-auto flex justify-end">
+                            <button id="examSubmitBtn" onclick="finishExamPrompt()" class="hidden w-full sm:w-auto px-6 py-3 bg-indigo-500 hover:bg-indigo-600 text-white font-black text-xs rounded-xl flex items-center justify-center gap-1.5 shadow-md hover:shadow-lg transition-all animate-pulse">
+                                <i class="fa-solid fa-square-check"></i> Imtihonni topshirish
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- EXPLANATION VIEW CARD (Study Mode Only) -->
+                <div id="explanationCard" class="bg-white/30 dark:bg-slate-900/10 border border-white/40 dark:border-slate-800/40 rounded-[32px] p-6 sm:p-8 shadow-sm transition-all duration-300 flex flex-col gap-3">
+                    <div class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                        <i class="fa-solid fa-circle-info text-base text-indigo-500 dark:text-indigo-400"></i>
+                        <h4 class="text-xs font-black uppercase tracking-wider">Tasdiqlangan To'g'ri Javob Izohi</h4>
+                    </div>
+                    <div class="bg-white/40 dark:bg-slate-900/40 rounded-2xl p-4 border border-white/40 dark:border-slate-800/50">
+                        <p id="explanationTextDisplay" class="text-xs sm:text-sm font-semibold italic text-slate-700 dark:text-slate-300 leading-relaxed">
+                            ...
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: INTEGRATED INTERACTIVE PEDAGOGICAL WORKPLACE (AVATAR & CANVAS) -->
+            <div class="w-full lg:w-96 flex flex-col gap-5 shrink-0">
+                
+                <!-- PEDAGOGICAL AI COMPANION (ZIYOKOR AI) -->
+                <div class="glass-panel rounded-[32px] p-5 flex flex-col items-center text-center gap-3">
+                    <div class="flex items-center justify-between w-full border-b border-white/20 pb-2 mb-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-user-shield text-indigo-500"></i>
+                            <span class="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">Xavfsizlik maslahatchisi</span>
+                        </div>
+                        <span class="text-[9px] px-2 py-0.5 bg-emerald-500/10 text-emerald-500 rounded-full font-bold">Faol</span>
+                    </div>
+
+                    <!-- AI Avatar Animation Container -->
+                    <div class="relative w-24 h-28 flex items-center justify-center bg-indigo-500/5 dark:bg-indigo-500/10 rounded-full border border-indigo-500/15">
+                        <svg id="aiAvatarSvg" class="w-20 h-20 text-indigo-500 transition-all duration-500" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Shield-head -->
+                            <path d="M 50 20 L 80 30 L 80 60 C 80 75 50 90 50 90 C 50 90 20 75 20 60 L 20 30 Z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="4"/>
+                            <!-- Eyes -->
+                            <circle id="leftEye" cx="40" cy="45" r="4" fill="currentColor"/>
+                            <circle id="rightEye" cx="60" cy="45" r="4" fill="currentColor"/>
+                            <!-- Tech circuit mouth -->
+                            <path id="robotMouth" d="M 40 60 Q 50 65 60 60" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xs font-black text-slate-800 dark:text-white">CyberBot AI</h4>
+                        <p id="aiSpeechText" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-1.5 italic px-2">
+                            "Salom! Axborot xavfsizligi laboratoriyasiga xush kelibsiz. Tizimlarni himoyalashni o'rganamiz!"
+                        </p>
+                    </div>
+                </div>
+
+                <!-- INTERACTIVE PEDAGOGICAL SCRATCHPAD (WHITEBOARD) -->
+                <div class="glass-panel rounded-[32px] p-5 flex flex-col gap-3 flex-1">
+                    <div class="flex items-center justify-between border-b border-white/20 pb-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-network-wired text-indigo-500"></i>
+                            <span class="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">Tarmoq chizmasi qoralamasi</span>
+                        </div>
+                        <button onclick="clearScratchpad()" class="text-[9px] px-2 py-1 bg-rose-500/10 text-rose-500 rounded-lg hover:bg-rose-500/20 font-bold transition-all">
+                            Tozalash
+                        </button>
+                    </div>
+
+                    <!-- Canvas Board -->
+                    <div class="relative flex-1 min-h-[160px] bg-white/40 dark:bg-slate-900/30 border border-slate-300/30 dark:border-slate-800/40 rounded-2xl overflow-hidden cursor-crosshair">
+                        <canvas id="scratchpadCanvas" class="absolute inset-0 w-full h-full"></canvas>
+                        <div id="scratchpadHint" class="absolute inset-0 flex items-center justify-center pointer-events-none text-slate-400 text-[10px] font-semibold text-center p-4">
+                            DMZ, Firewall yoki VPN aloqalarini chizib ko'rish yoki qaydlar yozish uchun sichqoncha bilan yozing...
+                        </div>
+                    </div>
+
+                    <!-- Brush Configuration -->
+                    <div class="flex items-center justify-between gap-3 text-[10px] font-bold text-slate-500">
+                        <div class="flex items-center gap-2">
+                            <span>Qalam:</span>
+                            <div class="flex gap-1">
+                                <button onclick="setScratchpadColor('#6366f1')" class="w-4 h-4 rounded-full bg-indigo-500 border border-white/30"></button>
+                                <button onclick="setScratchpadColor('#10b981')" class="w-4 h-4 rounded-full bg-emerald-500 border border-white/30"></button>
+                                <button onclick="setScratchpadColor('#ef4444')" class="w-4 h-4 rounded-full bg-rose-500 border border-white/30"></button>
+                                <button id="eraseColorBtn" onclick="setScratchpadColor('eraser')" class="w-4 h-4 rounded flex items-center justify-center bg-slate-200 border border-white/30"><i class="fa-solid fa-eraser text-[8px] text-slate-600"></i></button>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <span>Qalinlik:</span>
+                            <input type="range" id="brushSizeSlider" min="1" max="10" value="3" class="w-16 h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- CORE JAVASCRIPT DATABASE (60 questions directly representing all photos) -->
+    <script>
+        const rawQuestionsData = [
+            {
+                id: 1,
+                q: "Hacking olamida \"White Hat\" (Oq qalpoqlilar) kimlar?",
+                answer: "Xavfsizlikni sinovchi etik xakerlar",
+                options: ["Xavfsizlikni sinovchi etik xakerlar", "Tizimga zarar yetkazuvchi buzg'unchilar", "Hukumat dushmanlari", "Hech qanday ruxsatsiz ishlovchilar"],
+                explain: "Oq qalpoqli xakerlar (White Hat) — tizim zaifliklarini ularni tuzatish va xavfsizlikni oshirish maqsadida ruxsatnoma bilan sinovdan o'tkazadigan etik xakerlardir.",
+                cat: "methods"
+            },
+            {
+                id: 2,
+                q: "«Aldash» (Spoofing) usuli - bu...",
+                answer: "elektronlashgan yopiq zonaga ruxsat beruvchi magnit kartani uning dublikatini yaratish orqali qalbakilashtirish",
+                options: [
+                    "elektronlashgan yopiq zonaga ruxsat beruvchi magnit kartani uning dublikatini yaratish orqali qalbakilashtirish",
+                    "tizimga ruxsat etilmagan holda ruxsatnomali xodim orqasidan kirish",
+                    "tarmoq loglarini mutlaqo tozalab ketish",
+                    "operatsion tizim xatolaridan foydalanish"
+                ],
+                explain: "«Aldash» (Spoofing) usuli deb jismoniy yoki elektron ruxsat berish tizimlarini magnit karta yoki boshqa identifikatorlarni soxtalashtirish orqali chalg'itishga aytiladi.",
+                cat: "methods"
+            },
+            {
+                id: 3,
+                q: "Korporativ tarmoqda \"VLAN\"dan foydalanishning foydasi nima?",
+                answer: "Tarmoqni mantiqiy segmentlarga ajratish orqali xavfsizlik va boshqaruvni yaxshilaydi",
+                options: [
+                    "Tarmoqni mantiqiy segmentlarga ajratish orqali xavfsizlik va boshqaruvni yaxshilaydi",
+                    "Internet ulanish tezligini sun'iy oshiradi",
+                    "Foydalanuvchilarga bepul Wi-Fi ulanish beradi",
+                    "Serverdagi drayverlarni avtomat yangilaydi"
+                ],
+                explain: "VLAN (Virtual Local Area Network) bitta jismoniy tarmoqni mantiqiy, xavfsiz va alohida boshqariladigan kichik qismlarga (segmentlarga) ajratish imkonini beradi.",
+                cat: "networks"
+            },
+            {
+                id: 4,
+                q: "Ichki tahdidlar - bu...",
+                answer: "tashkilot xodimlari tomonidan qasddan yoki bexosdan yetkaziladigan zarar",
+                options: [
+                    "tashkilot xodimlari tomonidan qasddan yoki bexosdan yetkaziladigan zarar",
+                    "tashqi hakerlar hujumi natijasida yetadigan ziyon",
+                    "server apparatlarining tabiiy yong'in oqibatida yonishi",
+                    "elektr quvvatining to'satdan o'chib qolishi"
+                ],
+                explain: "Ichki tahdidlar (Insider threats) — bevosita tashkilotda ishlovchi xodimlar, maslahatchilar yoki hamkorlar tomonidan yuzaga keltiriladigan xavf-xatarlardir.",
+                cat: "methods"
+            },
+            {
+                id: 5,
+                q: "Ruxsatsiz kirishlarni aniqlash tizimlari qachon yaratilgan?",
+                answer: "deyarli yarim asrlik tarixga ega",
+                options: ["deyarli yarim asrlik tarixga ega", "yaqin besh yil oldin", "XXI asr boshlarida", "Internet ixtiro qilinishi bilan"],
+                explain: "IDS (Intrusion Detection System) tushunchalari va dastlabki loyihalari o'tgan asrning 80-yillariga borib taqaladi va deyarli 50 yillik tarixga ega.",
+                cat: "networks"
+            },
+            {
+                id: 6,
+                q: "VPN (Virtual Private Network) texnologiyasining asosiy vazifasi nima?",
+                answer: "tarmoqni shifrlash va xavfsiz ulanish yaratish",
+                options: [
+                    "tarmoqni shifrlash va xavfsiz ulanish yaratish",
+                    "IP-manzillarni butunlay o'chirib yuborish",
+                    "hujjatlarni printerga chop etish",
+                    "kompyuter tezkor xotirasini bo'shatish"
+                ],
+                explain: "VPN ochiq va ishonchsiz tarmoqlar (masalan, internet) ustida ma'lumotlarni shifrlash orqali xavfsiz virtual tunnel (kanal) yaratib beradi.",
+                cat: "networks"
+            },
+            {
+                id: 7,
+                q: "Agar tarmoqda foydalanuvchilarga ortiqcha huquqlar berilsa, bu qaysi muammoga olib keladi?",
+                answer: "maxfiylik buzilishi",
+                options: ["maxfiylik buzilishi", "tezkor xotira to'lishi", "elektr quvvati uzilishi", "internet tezligi pasayishi"],
+                explain: "Tashkilotda ortiqcha huquqlarga (privileges) ega foydalanuvchilar maxfiy yoki xizmat doirasidagi muhim ma'lumotlarni ko'rishi natijasida konfidensiallik buziladi.",
+                cat: "methods"
+            },
+            {
+                id: 8,
+                q: "\"Axborot tizimiga ruxsatsiz kirish\" uchun javobgarlik qaysi Qonunda ko'zda tutilgan?",
+                answer: "Jinoyat kodeksi 278-modda",
+                options: ["Jinoyat kodeksi 278-modda", "Kiberxavfsizlik to'g'risidagi qonun", "Fuqarolik kodeksi", "Mehnat kodeksi"],
+                explain: "O'zbekiston Respublikasi Jinoyat kodeksining 278-moddasi axborot tizimi va tarmoqlariga qonunga xilof ravishda (ruxsatsiz) kirish jazo choralarini belgilaydi.",
+                cat: "legal"
+            },
+            {
+                id: 9,
+                q: "Troyan otlari - bu...",
+                answer: "foydali dastur niqobida yashiringan, ammo zararli funksiyalar bajaradi",
+                options: [
+                    "foydali dastur niqobida yashiringan, ammo zararli funksiyalar bajaradi",
+                    "tarmoq orqali mustaqil ko'payib tarqaluvchi zararli dastur",
+                    "hujjatlarni himoyalovchi maxsus datchik tizimi",
+                    "faqat operativ xotirada ishlaydigan antivirus turi"
+                ],
+                explain: "Troyan (Trojan Horse) — o'zini foydali yoki qiziqarli dastur ko'rinishida ko'rsatib, orqa fonda buzg'unchilik vazifasini bajaradigan zararli dasturiy ta'minotdir.",
+                cat: "methods"
+            },
+            {
+                id: 10,
+                q: "Botnet nima?",
+                answer: "minglab zararlangan qurilmalardan tashkil topgan tarmoq",
+                options: [
+                    "minglab zararlangan qurilmalardan tashkil topgan tarmoq",
+                    "antiviruslarni avtomatik yangilovchi tizim",
+                    "veb-saytlar uchun mo'ljallangan chat-tizim",
+                    "ma'lumotlarni shifrlash uchun xizmat qiluvchi kalit"
+                ],
+                explain: "Botnet (robot network) — buzg'unchi tomonidan masofadan nazorat qilinadigan, zararli dasturlar bilan zararlangan zombi kompyuterlar tarmog'idir.",
+                cat: "methods"
+            },
+            {
+                id: 11,
+                q: "DMZ (Demilitarized Zone) - bu...",
+                answer: "ichki tarmoq va internet o'rtasidagi bufer zona",
+                options: [
+                    "ichki tarmoq va internet o'rtasidagi bufer zona",
+                    "parollarni shifrlash algoritmi",
+                    "kiber-jinoyatchilarga qarshi kurashuvchi davlat tashkiloti",
+                    "shaxsiy ma'lumotlarni arxivlash maydoni"
+                ],
+                explain: "DMZ (Demilitarized Zone) — tashqi xizmatlar (veb, pochta va b.) joylashtiriladigan va ichki ishonchli tarmoqni internet xavf-xatarlaridan himoyalovchi bufer zonadir.",
+                cat: "networks"
+            },
+            {
+                id: 12,
+                q: "Kompaniya faqat antivirus o'rnatib, boshqa choralar ko'rmasa, bu qanday yondashuv?",
+                answer: "kompleks himoya yo'qligi",
+                options: ["kompleks himoya yo'qligi", "to'g'ri va samarali yondashuv", "apparat darajasidagi yuqori himoya", "huquqiy jihatdan mukammal himoya"],
+                explain: "Axborot xavfsizligi faqat antivirus bilan cheklanmaydi. U tashkiliy, texnik va huquqiy choralar kompleksini (Defense-in-depth) talab etadi.",
+                cat: "methods"
+            },
+            {
+                id: 13,
+                q: "Shartli xavfli hisoblangan dasturlar (Riskware) - bu...",
+                answer: "axborot tizimiga zarar yetkazmaydigan, lekin, keyinchalik ruxsat etilmagan kirishlarni amalga oshirishi mumkin bo'lgan dasturiy ta'minot",
+                options: [
+                    "axborot tizimiga zarar yetkazmaydigan, lekin, keyinchalik ruxsat etilmagan kirishlarni amalga oshirishi mumkin bo'lgan dasturiy ta'minot",
+                    "tizimli xatoliklarni avtomatik ravishda tuzatuvchi tizim",
+                    "veb-saytlarga o'rnatiladigan foydali skriptlar guruhi",
+                    "kiber-hujum vaqtida drayverlarni to'liq himoyalovchi dastur"
+                ],
+                explain: "Riskware — o'zi zararli bo'lmagan (M: masofadan boshqarish dasturlari, torrent yuklagichlar), lekin buzg'unchilar tomonidan yomon maqsadda ishlatilishi mumkin bo'lgan dasturlardir.",
+                cat: "methods"
+            },
+            {
+                id: 14,
+                q: "Stenografiya belgilari yozilgan marmar taxtacha qachon va qayerda topilgan?",
+                answer: "Yunonistonda mil. av. 350 yilda",
+                options: ["Yunonistonda mil. av. 350 yilda", "Qadimgi Rimda mil. av. 1-asrda", "Angliyada 1602-yilda", "Fransiyada XVII asrda"],
+                explain: "Tarixiy ma'lumotlarga ko'ra, qisqa va tezkor yozuvlar - stenografiya belgilari Yunonistonda miloddan avvalgi IV asrga yaqin marmar toshlarda topilgan.",
+                cat: "cryptography"
+            },
+            {
+                id: 15,
+                q: "SQL Injection hujumi qayerga yo'naltirilgan bo'ladi?",
+                answer: "Ma'lumotlar bazasiga (Database)",
+                options: ["Ma'lumotlar bazasiga (Database)", "Router drayverlariga", "Monitor piksellariga", "Operativ xotira mikrosxemasiga"],
+                explain: "SQL Injection veb-ilovaning kiritish maydonchalari orqali ma'lumotlar bazasiga (Database) zararli SQL so'rovlarini yuborib, bazani boshqarish yoki o'g'irlashdir.",
+                cat: "methods"
+            },
+            {
+                id: 16,
+                q: "\"Ransomware\" (Tovlamachi-dastur) nima qiladi?",
+                answer: "Foydalanuvchi fayllarini shifrlaydi va ochish uchun pul talab qiladi",
+                options: [
+                    "Foydalanuvchi fayllarini shifrlaydi va ochish uchun pul talab qiladi",
+                    "Monitor ekranini vaqti-vaqti bilan miltillatib turadi",
+                    "Drayverlarni kompyuterdan o'chirib yuboradi",
+                    "Internet tarmog'iga ulanishni bepul ta'minlaydi"
+                ],
+                explain: "Ransomware (tovlamachi) foydalanuvchining shaxsiy fayllarini kuchli kriptografik algoritm bilan shifrlab qo'yadi va ochish kaliti uchun to'lov (kriptovalyutada) talab qiladi.",
+                cat: "methods"
+            },
+            {
+                id: 17,
+                q: "Autentifikatsiya - bu...",
+                answer: "foydalanuvchini tekshirish",
+                options: ["foydalanuvchini tekshirish", "foydalanuvchiga nom (login) berish", "foydalanuvchi huquqlarini belgilash", "log voqealarini tahlil qilish"],
+                explain: "Autentifikatsiya (Authentication) — taqdim etilgan identifikator egasi haqiqatan ham o'sha shaxs ekanligini (masalan, parol yoki barmoq izi orqali) tekshirishdir.",
+                cat: "methods"
+            },
+            {
+                id: 18,
+                q: "Tarmoq segmentatsiyasi qanday vazifani bajaradi?",
+                answer: "tarmoqni kichik boshqariladigan bo'limlarga ajratadi",
+                options: [
+                    "tarmoqni kichik boshqariladigan bo'limlarga ajratadi",
+                    "barcha foydalanuvchilar parolini bir xil qiladi",
+                    "internet uzatish kabellarini qalinlashtiradi",
+                    "veb-saytlarga kirishni to'liq taqiqlaydi"
+                ],
+                explain: "Tarmoq segmentatsiyasi umumiy ichki tarmoqni turli xavfsizlik darajalariga ega bo'lgan kichik va mustaqil bo'limlarga ajratib, bir xavf boshqasiga o'tishini cheklaydi.",
+                cat: "networks"
+            },
+            {
+                id: 19,
+                q: "SIEM (Security Information and Event Management) tizimining vazifasi?",
+                answer: "Turli qurilmalardan xavfsizlik loglarini yig'ish va tahlil qilish",
+                options: [
+                    "Turli qurilmalardan xavfsizlik loglarini yig'ish va tahlil qilish",
+                    "Faqat antivirus dasturlarini bir vaqtda yangilash",
+                    "Foydalanuvchilarga bepul litsenziya tarqatish",
+                    "Kompyuter texnik nosozliklarini jismonan tuzatish"
+                ],
+                explain: "SIEM tizimi korporativ tarmoqdagi barcha qurilmalar va dasturlar loglarini real vaqtda yig'adi, korrelyatsiya qiladi va kiberhujumlarni aniqlaydi.",
+                cat: "networks"
+            },
+            {
+                id: 20,
+                q: "«Himoya devorisiz ombor» (Piggybacking) usuli - bu...",
+                answer: "tizimni buzilishi natijasida ruxsat etilmagan kirishlarni amalga oshishi",
+                options: [
+                    "tizimni buzilishi natijasida ruxsat etilmagan kirishlarni amalga oshishi",
+                    "magnit kalitlar dublikatini yaratish orqali ruxsat olish",
+                    "aloqa tarmog'iga maxsus datchiklar yordamida ulanish",
+                    "tarmoq IP-manzillarini soxtalashtirish"
+                ],
+                explain: "«Himoya devorisiz ombor» usuli deb tizim xavfsizlik darvozalarining yoki devorlarining to'g'ri sozlanmaganligi oqibatida ruxsatsiz kirishlar yuz berishiga aytiladi.",
+                cat: "methods"
+            },
+            {
+                id: 21,
+                q: "\"Social Engineering\" (Ijtimoiy muhandislik) nima?",
+                answer: "Inson psixologiyasiga ta'sir o'tkazish orqali maxfiy ma'lumotlarni olish",
+                options: [
+                    "Inson psixologiyasiga ta'sir o'tkazish orqali maxfiy ma'lumotlarni olish",
+                    "Dasturlardagi matematik xatoliklarni tahlil qilish",
+                    "Router va switchlarni dasturiy ravishda segmentlash",
+                    "Operatsion tizim foydalanuvchilariga ruxsatlar berish"
+                ],
+                explain: "Ijtimoiy muhandislik (Social Engineering) — texnik vositalardan emas, balki inson psixologiyasi va ishonuvchanligidan foydalanib maxfiy ma'lumotlarni qo'lga kiritish usulidir.",
+                cat: "methods"
+            },
+            {
+                id: 22,
+                q: "Kriptografiya - bu...",
+                answer: "kriptotizimlar yordamida oddiy matnni maxfiy matnga aylantirish",
+                options: [
+                    "kriptotizimlar yordamida oddiy matnni maxfiy matnga aylantirish",
+                    "matn ichidagi xorijiy so'zlarni tarjima qilish fani",
+                    "hujjatlarni jismoniy arxivlarda uzoq saqlash metodikasi",
+                    "faqat raqamli imzolarni tekshiradigan datchik tizimi"
+                ],
+                explain: "Kriptografiya (kripto + grafiya - yashirin yozish) — axborot konfidensialligi va yaxlitligini ta'minlash uchun uni maxsus matematik usullar bilan shifrlash fanidir.",
+                cat: "cryptography"
+            },
+            {
+                id: 23,
+                q: "Internetda asosiy elektron pochta protokollariga qaysilar kiradi?",
+                answer: "SMTP, IMAP, POP",
+                options: ["SMTP, IMAP, POP", "HTTP, FTP, HTTPS", "TCP, UDP, IP", "DNS, DHCP, ARP"],
+                explain: "Elektron pochta xizmatlarida xat jo'natish uchun SMTP, qabul qilish va saqlash uchun esa IMAP hamda POP3 protokollari qo'llaniladi.",
+                cat: "networks"
+            },
+            {
+                id: 24,
+                q: "IPS (Intrusion Prevention System) tizimining asosiy vazifasi nima?",
+                answer: "tarmoqdagi shubhali faoliyatni bloklash",
+                options: [
+                    "tarmoqdagi shubhali faoliyatni bloklash",
+                    "faqat tarmoq datchiklari loglarini yig'ish",
+                    "foydalanuvchilar nomiga yangi parollar o'rnatish",
+                    "arxiv fayllarining parollarini ochib berish"
+                ],
+                explain: "IPS (Buzg'unchiliklarni oldini olish tizimi) tarmoqdagi shubhali faoliyatni nafaqat aniqlaydi (IDS kabi), balki uni real vaqtda bloklaydi (faol himoyalaydi).",
+                cat: "networks"
+            },
+            {
+                id: 25,
+                q: "Ikki faktorli autentifikatsiya (2FA) nima uchun kerak?",
+                answer: "Faqat bitta parol yetarli bo'lmaganda qo'shimcha himoya qatlamini yaratish uchun",
+                options: [
+                    "Faqat bitta parol yetarli bo'lmaganda qo'shimcha himoya qatlamini yaratish uchun",
+                    "Internet tezligini ikki barobar oshirish uchun",
+                    "Kompyuter qattiq diskidagi fayllarni arxivlash uchun",
+                    "Tashqi datchiklar ishini osonlashtirish uchun"
+                ],
+                explain: "2FA foydalanuvchining login va parolidan tashqari, uning mobil telefoniga keladigan SMS-kod yoki maxsus token kabi ikkinchi himoya qatlamini talab etadi.",
+                cat: "methods"
+            },
+            {
+                id: 26,
+                q: "PKI (Public Key Infrastructure) - bu...",
+                answer: "raqamli sertifikatlar infratuzilmasi",
+                options: [
+                    "raqamli sertifikatlar infratuzilmasi",
+                    "shaxsiy kompyuterlar tizim drayveri",
+                    "tarmoq routerlarining umumiy xarshiligi",
+                    "parollarni saqlovchi antivirus qobig'i"
+                ],
+                explain: "PKI (Ochiq kalitlar infratuzilmasi) raqamli sertifikatlarni tarqatish, boshqarish va kriptografik xavfsizlikni ta'minlash uchun mo'ljallangan tizimdir.",
+                cat: "cryptography"
+            },
+            {
+                id: 27,
+                q: "IDS xavfsizlik tizimi nomi nimani anglatadi?",
+                answer: "Intrusion Detection System",
+                options: ["Intrusion Detection System", "Intrusion Prevention System", "Information Defense Security", "Integrated Device Software"],
+                explain: "IDS — Intrusion Detection System (Buzg'unchiliklarni aniqlash tizimi) bo'lib, tarmoq trafigini tahlil qiladi va hujumlar haqida ogohlantiradi.",
+                cat: "networks"
+            },
+            {
+                id: 28,
+                q: "«Orqasidan ergashish» (Tailgating) usuli - bu...",
+                answer: "qonuniy foydalanuvchi orqasidan aloqa liniyasiga ulanib, tizimga kirishni amalga oshirish",
+                options: [
+                    "qonuniy foydalanuvchi orqasidan aloqa liniyasiga ulanib, tizimga kirishni amalga oshirish",
+                    "tashkilot xodimlarini psixologik chalg'itish",
+                    "barcha foydalanuvchilarga bir xil parol qo'yish",
+                    "elektron ruxsatnomali kartalarni soxtalashtirish"
+                ],
+                explain: "«Orqasidan ergashish» (Tailgating / Piggybacking) — qonuniy xodimning ruxsatnoma bilan kirganidan foydalanib, uning ortidan ruxsatsiz yopiq hududga kirishdir.",
+                cat: "methods"
+            },
+            {
+                id: 29,
+                q: "\"Kiberhujum uyushtirish\" uchun javobgarlik qaysi Qonunda ko'zda tutilgan?",
+                answer: "Jinoyat kodeksi 278-modda",
+                options: ["Jinoyat kodeksi 278-modda", "Kiberxavfsizlik to'g'risidagi qonun", "Ma'muriy javobgarlik to'g'risidagi kodeks", "Fuqarolik huquqi normalari"],
+                explain: "Jinoyat kodeksining 278-moddasida kompyuter tizimlari va kiber-hududga qarshi qonunga xilof harakatlar qilish javobgarligi belgilangan.",
+                cat: "legal"
+            },
+            {
+                id: 30,
+                q: "Agar foydalanuvchi bir xil parolni barcha saytlarda ishlatsa, bu qanday xavf tug'diradi?",
+                answer: "bitta akkaunt buzilsa, boshqalari ham xavf ostida qoladi",
+                options: [
+                    "bitta akkaunt buzilsa, boshqalari ham xavf ostida qoladi",
+                    "kompyuter drayverlari ishdan chiqadi",
+                    "operatsion xotira tizimi sekinlashadi",
+                    "hech qanday xavf-xatar tug'dirmaydi"
+                ],
+                explain: "Bir xil parolni barcha tizimlarda qo'llash (Password Reuse) natijasida buzg'unchi bitta kichik sayt parolini qo'lga kiritsa, sizning barcha muhim akkauntlaringizga kira oladi.",
+                cat: "methods"
+            },
+            {
+                id: 31,
+                q: "Texnik tahdidlar - bu...",
+                answer: "apparat nosozliklari, elektr uzilishi, dasturiy xatolar",
+                options: [
+                    "apparat nosozliklari, elektr uzilishi, dasturiy xatolar",
+                    "xakerlar va raqib davlatlar tomonidan qilingan kiberhujumlar",
+                    "zilzila, suv toshqini kabi tabiiy ofat hodisalari",
+                    "xodimlarning beparvoligi tufayli yuz beradigan zararlar"
+                ],
+                explain: "Texnik tahdidlar (Technical threats) inson aralashuvisiz, apparat, texnika yoki dasturiy tizimlardagi nosozliklar va avariyalar tufayli yuz beradi.",
+                cat: "methods"
+            },
+            {
+                id: 32,
+                q: "Parollarni xavfsiz saqlashning usuli:",
+                answer: "hash function yordamida saqlash",
+                options: [
+                    "hash function yordamida saqlash",
+                    "oddiy matn ko'rinishida Bloknot faylida saqlash",
+                    "pochta xabarlari orqali o'ziga jo'natib qo'yish",
+                    "brauzerning kesh xotirasida saqlash"
+                ],
+                explain: "Parollarni bazada aslidek emas, balki bir tomonlama qayta tiklab bo'lmaydigan matematik hash funksiyasi (M: bcrypt, SHA-256) yordamida saqlash xavfsiz hisoblanadi.",
+                cat: "cryptography"
+            },
+            {
+                id: 33,
+                q: "Stenografiya termini qachon va qayerda qo'llanilgan?",
+                answer: "Angliyada 1602-yilda",
+                options: ["Angliyada 1602-yilda", "Qadimgi Yunonistonda mil. av. 350-yilda", "Qadimgi Rimda mil. av. 1-asrda", "Fransiyada XVII asr o'rtalarida"],
+                explain: "Stenografiya (grekcha 'stenos' - tor, qisqa + 'graphein' - yozish) atamasi ilk bor Angliyada 1602-yilda amalda keng qo'llanilgan.",
+                cat: "cryptography"
+            },
+            {
+                id: 34,
+                q: "Simmetrik kriptotizimda:",
+                answer: "shifrlash va deshifrlash uchun bitta maxfiy kalit",
+                options: [
+                    "shifrlash va deshifrlash uchun bitta maxfiy kalit",
+                    "shifrlash va deshifrlash uchun turli xil ikkita kalit",
+                    "hech qanday kalitlardan foydalanilmaydi",
+                    "ochiq kalitlardan foydalaniladi"
+                ],
+                explain: "Simmetrik kriptotizimda ma'lumotlarni shifrlash va uni qayta ochish (deshifrlash) uchun bitta yagona maxfiy kalitdan (symmetric key) foydalaniladi.",
+                cat: "cryptography"
+            },
+            {
+                id: 35,
+                q: "Stenografiyada qiya yozuv tizimi qachon va qayerda qo'llanilgan?",
+                answer: "Yunonistonda mil. av. 350 yilda",
+                options: ["Yunonistonda mil. av. 350 yilda", "Angliyada 1602-yilda", "Qadimgi Rimda mil. av. 1-asrda", "Xitoyda antik davrda"],
+                explain: "Matnlarni tez yozish uchun qiya yozuv usullarining boshlang'ich shakllari Qadimgi Yunonistonda miloddan avvalgi IV asrda joriy etilgan.",
+                cat: "cryptography"
+            },
+            {
+                id: 36,
+                q: "Eng samarali tarmoq himoyasi qanday bo'ladi?",
+                answer: "bir nechta xavfsizlik choralarining birgalikda qo'llanishi",
+                options: [
+                    "bir nechta xavfsizlik choralarining birgalikda qo'llanishi",
+                    "faqat drayverlarni yangilab borish",
+                    "faqat yangi antivirus dasturlarini sotib olish",
+                    "foydalanuvchilar parollarini tez-tez o'zgartirish"
+                ],
+                explain: "Samarali himoya bir necha xavfsizlik qatlamlarini (Firewall, IDS/IPS, 2FA, segmentatsiya va antivirus) uyg'unlikda qo'llash orqali yaratiladi.",
+                cat: "networks"
+            },
+            {
+                id: 37,
+                q: "Stenografiyaning maqsadi nima?",
+                answer: "maxfiy xabarning mavjudligini yashirishdir",
+                options: [
+                    "maxfiy xabarning mavjudligini yashirishdir",
+                    "matndagi harflar sonini ko'paytirish",
+                    "matnni ongli ravishda buzib ko'rsatish",
+                    "matnni boshqa xorijiy tillarga tarjima qilish"
+                ],
+                explain: "Stenografiya va steganografiyaning asosiy vazifasi — xabarning o'zini shifrlash emas, balki shunday maxfiy muloqot borligining o'zini yashirishdir.",
+                cat: "cryptography"
+            },
+            {
+                id: 38,
+                q: "Spear Phishing - bu...",
+                answer: "aniq shaxsga nishonlangan, maqsadli fishing hujumi",
+                options: [
+                    "aniq shaxsga nishonlangan, maqsadli fishing hujumi",
+                    "barcha foydalanuvchilarga ommaviy yuboriladigan spam",
+                    "routerlarni ishdan chiqaradigan DDoS hujum turi",
+                    "fayllarni shifrlaydigan troyan virusi"
+                ],
+                explain: "Spear Phishing (nayzali fishing) — bu barcha odamlarga emas, balki aniq nishonga olingan yuqori lavozimli shaxsga (M: bosh buxgalter yoki direktor) qaratilgan maxsus kiber-hujumdir.",
+                cat: "methods"
+            },
+            {
+                id: 39,
+                q: "IDS (Intrusion Detection System) tizimining vazifasi nimadan iborat?",
+                answer: "Tarmoqdagi shubhali harakatlarni kuzatish va xabar berish",
+                options: [
+                    "Tarmoqdagi shubhali harakatlarni kuzatish va xabar berish",
+                    "Shubhali harakatlarni darhol bloklab qo'yish",
+                    "Barcha foydalanuvchilar parolini arxivlab borish",
+                    "Internet tezligini avtomatik oshirib berish"
+                ],
+                explain: "IDS passiv tizim hisoblanadi. U tarmoq trafigini tahlil qiladi, shubhali harakatni aniqlasa, administratorga xabar beradi (ammo unga qarshi faol chora ko'rmaydi).",
+                cat: "networks"
+            },
+            {
+                id: 40,
+                q: "Axborotni himoyalashning tashkiliy vositalari - bu...",
+                answer: "binoni qo'riqlash, xodimlarni tanlash, keluvchilar ustidan nazorat qilish",
+                options: [
+                    "binoni qo'riqlash, xodimlarni tanlash, keluvchilar ustidan nazorat qilish",
+                    "videokuzatuv kameralari, signalizatsiya va elektron qulflar",
+                    "routerlar, switchlar va shifrlash algoritmlari",
+                    "mualliflik huquqini himoya qiluvchi qonun normalari"
+                ],
+                explain: "Tashkiliy vositalar (Organizational controls) — ma'muriy, tashkiliy va tartib-qoidalarga asoslangan (xodimlarni tekshirish, qo'riqlash va b.) himoya choralaridir.",
+                cat: "legal"
+            },
+            {
+                id: 41,
+                q: "Black Hat xakerlar qanday xususiyatlarga ega?",
+                answer: "zararli maqsadlarda foydalanuvchi kompyuter tizimlari va tarmoqlari haqida chuqur bilimga ega",
+                options: [
+                    "zararli maqsadlarda foydalanuvchi kompyuter tizimlari va tarmoqlari haqida chuqur bilimga ega",
+                    "tizimlarni himoyalashga yordam beradigan etik xakerlar",
+                    "faqat jismoniy qurilmalarni ta'mirlaydigan muhandislar",
+                    "kiber-huquq bo'yicha maslahat beradigan advokatlar"
+                ],
+                explain: "Qora qalpoqli xakerlar (Black Hat) — o'z bilimlarini zararli maqsadlarda, ma'lumotlarni o'g'irlash yoki moliyaviy foyda (shantaj) uchun qo'llaydigan buzg'unchilardir.",
+                cat: "methods"
+            },
+            {
+                id: 42,
+                q: "Axborotni himoyalashning texnik vositalari - bu...",
+                answer: "videokuzatuv kameralar, signalizatsiya tizimlari, elektron qulflar, router, VPN qurilmalari",
+                options: [
+                    "videokuzatuv kameralar, signalizatsiya tizimlari, elektron qulflar, router, VPN qurilmalari",
+                    "binoni qo'riqlash, xodimlarni tanlash va suhbatlar o'tkazish",
+                    "mualliflik huquqi qonunlari va jinoyat kodeksi moddalari",
+                    "ishchilarga ruxsatnomalar beruvchi ma'muriy ko'rsatmalar"
+                ],
+                explain: "Texnik vositalar (Technical/Physical controls) jismoniy asboblar, dasturlar, tarmoq routerlari va shifrlash uskunalarini qamrab oladi.",
+                cat: "legal"
+            },
+            {
+                id: 43,
+                q: "\"Backdoor\" nima?",
+                answer: "Tizimga ruxsatsiz kirish uchun qoldirilgan yashirin yo'l",
+                options: [
+                    "Tizimga ruxsatsiz kirish uchun qoldirilgan yashirin yo'l",
+                    "Tizim xotirasini tezkor tozalaydigan utilit dastur",
+                    "Veb-brauzer orqa foniga rasm o'rnatish metodi",
+                    "Foydalanuvchini identifikatsiya qiluvchi datchik"
+                ],
+                explain: "Backdoor (orqa eshik) — dasturchi yoki buzg'unchi tomonidan standart autentifikatsiyani aylanib o'tib, tizimga ruxsatsiz kirish uchun qoldiriladigan yashirin koddir.",
+                cat: "methods"
+            },
+            {
+                id: 44,
+                q: "Quyidagilardan qaysi biri tarmoq xavfsizligida profilaktika chorasi hisoblanadi?",
+                answer: "dasturiy ta'minotni yangilab borish",
+                options: [
+                    "dasturiy ta'minotni yangilab borish",
+                    "barcha foydalanuvchilar parolini o'chirib yuborish",
+                    "faqat bitta foydalanuvchiga katta huquqlar berish",
+                    "tarmoq IP-manzillarini qo'lda kiritish"
+                ],
+                explain: "Operatsion tizim va dasturiy ta'minotlarni muntazam yangilab borish (Patch management) tizimdagi ma'lum zaifliklarni bartaraf etuvchi asosiy profilaktik choradir.",
+                cat: "networks"
+            },
+            {
+                id: 45,
+                q: "Firewall (tarmoqlararo ekran) ning asosiy vazifasi nima?",
+                answer: "tarmoq trafigini nazorat qilish",
+                options: [
+                    "tarmoq trafigini nazorat qilish",
+                    "videolarni yuqori sifatda ko'rsatish",
+                    "parollarni bazada hashlab saqlash",
+                    "hujjatlarni avtomatik chop etish"
+                ],
+                explain: "Firewall (Brandmauer) belgilangan xavfsizlik qoidalariga ko'ra kiruvchi va chiquvchi tarmoq trafigini nazorat qiladi va filtrlaydi.",
+                cat: "networks"
+            },
+            {
+                id: 46,
+                q: "Tabiiy tahdidlar - bu...",
+                answer: "zilzila, suv toshqini, yong'in kabi tabiiy ofatlar",
+                options: [
+                    "zilzila, suv toshqini, yong'in kabi tabiiy ofatlar",
+                    "xakerlar tomonidan qilinadigan kiberhujumlar",
+                    "tashkilot xodimlarining beparvolik harakatlari",
+                    "kompyuter drayverlarining noto'g'ri yangilanishi"
+                ],
+                explain: "Tabiiy tahdidlar (Physical/Environmental threats) — inson irodasidan tashqari yuz beradigan tabiiy ofat hodisalaridir.",
+                cat: "methods"
+            },
+            {
+                id: 47,
+                q: "Xizmat qilishdan voz kechish (DoS) hujumidan himoyalanishning eng samarali yo'llari qaysi?",
+                answer: "tarmoqlararo ekranlar texnologiyasi (Firewall)",
+                options: [
+                    "tarmoqlararo ekranlar texnologiyasi (Firewall)",
+                    "faqat antivirus dasturini o'rnatish",
+                    "binoni jismonan qo'riqlash tizimi",
+                    "foydalanuvchilar nomini o'zgartirish"
+                ],
+                explain: "DoS va DDoS hujumlarining haddan tashqari ko'p so'rovlarini to'xtatish va bloklash uchun yuqori darajadagi Firewall va yuklamani taqsimlovchi (load balancer) tizimlar kerak.",
+                cat: "networks"
+            },
+            {
+                id: 48,
+                q: "Elektron raqamli imzo nima?",
+                answer: "hujjat haqiqiyligi va yaxlitligini kriptografik kafolatlash usuli",
+                options: [
+                    "hujjat haqiqiyligi va yaxlitligini kriptografik kafolatlash usuli",
+                    "skaner yordamida olingan shaxsiy imzo rasmi",
+                    "faqat foydalanuvchining ism-sharifi yozilgan Bloknot matni",
+                    "operatsion tizimga kirish paroli"
+                ],
+                explain: "Elektron raqamli imzo (ERI) asimmetrik shifrlashga asoslangan bo'lib, jo'natilgan hujjatning aynan o'sha shaxsdan kelganini (haqiqiyligini) va yo'lda o'zgartirilmaganini (yaxlitligini) kafolatlaydi.",
+                cat: "cryptography"
+            },
+            {
+                id: 49,
+                q: "O'zbekiston Respublikasining «Kiberxavfsizlik to'g'risida»gi Qonuni qachon qabul qilindi?",
+                answer: "2022 yil 15 aprelda",
+                options: ["2022-yil 15-aprelda", "2020-yil 12-martda", "2023-yil 5-sentabrda", "1995-yil 21-dekabrda"],
+                explain: "O'zbekiston Respublikasining O'RQ-764-sonli «Kiberxavfsizlik to'g'risida»gi Qonuni 2022-yil 15-aprelda qabul qilingan va amalga kiritilgan.",
+                cat: "legal"
+            },
+            {
+                id: 50,
+                q: "AES (Advanced Encryption Standard) nima?",
+                answer: "Simmetrik shifrlash standarti",
+                options: [
+                    "Simmetrik shifrlash standarti",
+                    "Asimmetrik ochiq kalitlar tizimi",
+                    "Buzg'unchiliklarni oldini oluvchi tarmoq ekrani",
+                    "Pochta xabarlarini uzatish protokoli"
+                ],
+                explain: "AES — dunyodagi eng mashhur va ishonchli simmetrik shifrlash (128, 192, 256 bitli kalit) standartidir.",
+                cat: "cryptography"
+            },
+            {
+                id: 51,
+                q: "\"Cross-Site Scripting\" (XSS) hujumi qayerda sodir bo'ladi?",
+                answer: "Veb-sahifalardagi skriptlar orqali foydalanuvchi brauzerida",
+                options: [
+                    "Veb-sahifalardagi skriptlar orqali foydalanuvchi brauzerida",
+                    "Router apparat drayveri mikrosxemasida",
+                    "Ma'lumotlar bazasining asosiy jadvalida",
+                    "Flesh-disk kesh xotirasida"
+                ],
+                explain: "XSS hujumi paytida buzg'unchi ishonchli veb-sayt sahifalariga zararli JavaScript kodlarini joylashtiradi va u saytga kirgan oddiy foydalanuvchi brauzerida ishga tushadi.",
+                cat: "methods"
+            },
+            {
+                id: 52,
+                q: "Ma'lumotlarni zaxiralash (Backup) qoidasi \"3-2-1\" nima degani?",
+                answer: "3 ta nusxa, 2 xil tashuvchi, 1 tasi uzoq (boshqa) joyda saqlanishi",
+                options: [
+                    "3 ta nusxa, 2 xil tashuvchi, 1 tasi uzoq (boshqa) joyda saqlanishi",
+                    "3 ta parol, 2 ta datchik, 1 ta binoni qo'riqlash",
+                    "3 kunda bir yangilash, 2 ta xodim nazorati, 1 ta server",
+                    "3 yilda bir marta butunlay o'chirish qoidasi"
+                ],
+                explain: "3-2-1 qoidasi: Ma'lumotlarning kamida 3 ta nusxasini oling, ularni 2 xil tashuvchi qurilmada saqlang, ulardan 1 tasini uzoq masofadagi boshqa (bulutli yoki jismoniy) joyda saqlang.",
+                cat: "methods"
+            },
+            {
+                id: 53,
+                q: "O'zbekiston Respublikasining «Kiberxavfsizlik to'g'risida»gi Qonuni nechta bob va moddadan iborat?",
+                answer: "8 ta bob, 40 ta modda",
+                options: ["8 ta bob, 40 ta modda", "6 ta bob, 32 ta modda", "10 ta bob, 50 ta modda", "5 ta bob, 24 ta modda"],
+                explain: "«Kiberxavfsizlik to'g'risida»gi Qonun jami 8 ta bob va 40 ta moddadan tashkil topgan.",
+                cat: "legal"
+            },
+            {
+                id: 54,
+                q: "\"Zero-day\" zaifligi deganda nima tushuniladi?",
+                answer: "Ishlab chiquvchi hali bilmagan va tuzatish (patch) chiqarilmagan xatolik",
+                options: [
+                    "Ishlab chiquvchi hali bilmagan va tuzatish (patch) chiqarilmagan xatolik",
+                    "Faqat bir kunda bartaraf etiladigan kichik dasturiy xato",
+                    "Tizimning to'liq yuklanmasdan o'chib qolishi",
+                    "Antivirus o'chirilganda kompyuterga tushadigan virus"
+                ],
+                explain: "Zero-day (nolinchi kun) — bu dasturchilar hali aniqlashga va tuzatishga ulgurmagan, buzg'unchilar tomonidan faol ishlatilayotgan noma'lum tizim zaifligidir.",
+                cat: "methods"
+            },
+            {
+                id: 55,
+                q: "\"Brute-force\" hujumi deganda nima tushuniladi?",
+                answer: "Barcha mumkin bo'lgan kombinatsiyalarni sinash orqali parolni topish",
+                options: [
+                    "Barcha mumkin bo'lgan kombinatsiyalarni sinash orqali parolni topish",
+                    "Foydalanuvchini psixologik chalg'itish uslubi",
+                    "Router drayverlarini butunlay bloklab qo'yish",
+                    "Internet ulanish tezligini pasaytirish"
+                ],
+                explain: "Brute-force (qo'pol kuch) hujumi — maxsus dasturlar yordamida soniyalar ichida millionlab parollarni ketma-ket avtomatik tarzda sinab ko'rish orqali parolni topish usulidir.",
+                cat: "methods"
+            },
+            {
+                id: 56,
+                q: "Access Control nima vazifani bajaradi?",
+                answer: "ruxsatlarni boshqarish",
+                options: ["ruxsatlarni boshqarish", "parollarni shifrlash", "veb-sayt loglarini yozib borish", "tarmoqdagi viruslarni yo'qotish"],
+                explain: "Access Control (Kirishni nazorat qilish) — tizimda kim qaysi fayllar, datchiklar yoki serverlardan foydalanish huquqiga egaligini aniqlash va cheklashdir.",
+                cat: "methods"
+            },
+            {
+                id: 57,
+                q: "Proxy-serverning asosiy vazifalaridan biri nima?",
+                answer: "Ichki foydalanuvchilarning internetga chiqishini nazorat qilish va keshlashtirish",
+                options: [
+                    "Ichki foydalanuvchilarning internetga chiqishini nazorat qilish va keshlashtirish",
+                    "Faqat elektron pochtalarni jo'natish",
+                    "Parollarni shifrlab arxivlash",
+                    "Kompyuter texnik qismini sinovdan o'tkazish"
+                ],
+                explain: "Proxy-server ichki tarmoqdagi kompyuterlar va tashqi internet o'rtasida vositachi (shlyuz) vazifasini bajaradi, so'rovlarni filtrlaydi va keshlaydi.",
+                cat: "networks"
+            },
+            {
+                id: 58,
+                q: "Simsiz tarmoqlarni (Wi-Fi) himoya qilish uchun hozirda eng xavfsiz protokol qaysi?",
+                answer: "WPA3",
+                options: ["WPA3", "WEP", "WPA", "WPA2"],
+                explain: "Hozirgi vaqtda simsiz Wi-Fi tarmoqlarini himoya qilish uchun eng mustahkam va ishonchli xavfsizlik protokoli WPA3 hisoblanadi.",
+                cat: "networks"
+            },
+            {
+                id: 59,
+                q: "MAC-manzil boʻyicha filtratsiya nima uchun ishlatiladi?",
+                answer: "Tarmoqqa faqat ruxsat berilgan qurilmalarni ulashni cheklash uchun",
+                options: [
+                    "Tarmoqqa faqat ruxsat berilgan qurilmalarni ulashni cheklash uchun",
+                    "Internet tezligini avtomatik ravishda oshirish",
+                    "Foydalanuvchilarga bepul litsenziya tarqatish",
+                    "Parollarni barcha saytlarda bir xil qilish"
+                ],
+                explain: "MAC-manzilli filtratsiya routerda faqat oldindan ro'yxatga olingan jismoniy qurilmalargina tarmoqqa ulanishiga ruxsat berish imkonini ta'minlaydi.",
+                cat: "networks"
+            },
+            {
+                id: 60,
+                q: "Rootkit nima?",
+                answer: "tizimga chuqur kirib, o'zini yashiradi va nazoratni egallaydi",
+                options: [
+                    "tizimga chuqur kirib, o'zini yashiradi va nazoratni egallaydi",
+                    "tarmoqdagi viruslarni avtomat o'chiruvchi datchik",
+                    "pochta xabarlarini tezkor jo'natuvchi dastur",
+                    "internet switchlarini dasturiy segmentlovchi vosita"
+                ],
+                explain: "Rootkit — operatsion tizimning yadro (kernel) darajasiga chuqur o'rnashib olib, o'zining zararli izlarini yashiradigan va tizim ustidan to'liq nazoratni egallaydigan zararli dasturlar to'plamidir.",
+                cat: "methods"
+            }
+        ];
+
+        // Global Application States
+        let shuffledQuestions = [];
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let quizMode = 'study'; // 'study' or 'exam'
+        let examTimerInterval = null;
+        let examSecondsLeft = 3600; // 60 minutes
+        let examAnswers = {}; // { qId: selectedOption }
+        let studyResults = {}; // { qId: { correct: boolean, selectedOption: string } }
+        let bookmarkedQuestionIds = [];
+
+        // Safe LocalStorage Retrieval to prevent crashes in sandboxed iframes
+        try {
+            bookmarkedQuestionIds = JSON.parse(localStorage.getItem('bookmarked_sec_questions') || '[]');
+        } catch (e) {
+            bookmarkedQuestionIds = [];
+        }
+
+        // Shuffling array
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Initialize Options to be random per question (Option Scrambling)
+        function initializeQuestions() {
+            shuffledQuestions = rawQuestionsData.map(q => {
+                const shuffledOpts = shuffleArray([...q.options]);
+                return {
+                    ...q,
+                    options: shuffledOpts
+                };
+            });
+        }
+
+        function loadStateFromLocalStorage() {
+            try {
+                const savedStudyResults = localStorage.getItem('sec_study_results');
+                if (savedStudyResults) {
+                    studyResults = JSON.parse(savedStudyResults);
+                }
+            } catch (e) {
+                studyResults = {};
+            }
+        }
+
+        function saveStateToLocalStorage() {
+            try {
+                localStorage.setItem('sec_study_results', JSON.stringify(studyResults));
+                localStorage.setItem('bookmarked_sec_questions', JSON.stringify(bookmarkedQuestionIds));
+            } catch (e) {
+                // Ignore silently if storage is blocked
+            }
+        }
+
+        // Shuffle current set
+        function shuffleCurrentQuestions() {
+            shuffledQuestions = shuffleArray(shuffledQuestions);
+            shuffledQuestions.forEach(q => {
+                q.options = shuffleArray([...q.options]);
+            });
+            currentIndex = 0;
+            filterQuestions();
+        }
+
+        // Mode Switching
+        function changeQuizMode(mode) {
+            quizMode = mode;
+            const studyBtn = document.getElementById('modeStudyBtn');
+            const examBtn = document.getElementById('modeExamBtn');
+            const timerContainer = document.getElementById('examTimerContainer');
+            const examSubmitBtn = document.getElementById('examSubmitBtn');
+
+            if (mode === 'study') {
+                studyBtn.className = "flex-1 py-2 text-xs font-black rounded-xl transition-all duration-300 bg-white dark:bg-slate-800 text-slate-800 dark:text-white shadow-[0_2px_8px_rgba(0,0,0,0.05)]";
+                examBtn.className = "flex-1 py-2 text-xs font-bold rounded-xl transition-all duration-300 text-slate-500 dark:text-slate-400";
+                timerContainer.classList.add('hidden');
+                examSubmitBtn.classList.add('hidden');
+                clearInterval(examTimerInterval);
+                updateAIAvatarExpression('smile');
+                speakAIVatar("O'rganish rejimiga o'tdik! Bu yerda har bir kiber-xavfsizlik qoidasini batafsil izohlari bilan o'rganishingiz mumkin.");
+            } else {
+                examBtn.className = "flex-1 py-2 text-xs font-black rounded-xl transition-all duration-300 bg-white dark:bg-slate-800 text-slate-800 dark:text-white shadow-[0_2px_8px_rgba(0,0,0,0.05)]";
+                studyBtn.className = "flex-1 py-2 text-xs font-bold rounded-xl transition-all duration-300 text-slate-500 dark:text-slate-400";
+                timerContainer.classList.remove('hidden');
+                examSubmitBtn.classList.remove('hidden');
+                startExamTimer();
+                updateAIAvatarExpression('focus');
+                speakAIVatar("Diqqat! Imtihon rejimi ishga tushdi. 60 daqiqalik nazorat boshlandi, omad!");
+            }
+            renderQuiz();
+            renderQuestionMap();
+        }
+
+        function startExamTimer() {
+            clearInterval(examTimerInterval);
+            examSecondsLeft = 3600; // Reset
+            updateTimerDisplay();
+            examTimerInterval = setInterval(() => {
+                examSecondsLeft--;
+                updateTimerDisplay();
+                if (examSecondsLeft <= 0) {
+                    clearInterval(examTimerInterval);
+                    finishExam(true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(examSecondsLeft / 60);
+            const seconds = examSecondsLeft % 60;
+            document.getElementById('examTimerText').innerText = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Search & Filtering
+        function filterQuestions() {
+            const filterVal = document.getElementById('categoryFilter').value;
+            const searchVal = document.getElementById('searchInput').value.toLowerCase();
+
+            activeQuestions = shuffledQuestions.filter(q => {
+                const matchesSearch = q.q.toLowerCase().includes(searchVal) || q.answer.toLowerCase().includes(searchVal);
+                
+                if (filterVal === 'all') {
+                    return matchesSearch;
+                } else if (filterVal === 'bookmarked') {
+                    return bookmarkedQuestionIds.includes(q.id) && matchesSearch;
+                } else {
+                    return q.cat === filterVal && matchesSearch;
+                }
+            });
+
+            document.getElementById('filteredCountBadge').innerText = `${activeQuestions.length} / ${rawQuestionsData.length}`;
+            currentIndex = 0;
+            renderQuiz();
+            renderQuestionMap();
+            updateStats();
+        }
+
+        // Render Test Details
+        function renderQuiz() {
+            const container = document.getElementById('optionsListContainer');
+            const explanationCard = document.getElementById('explanationCard');
+            
+            if (activeQuestions.length === 0) {
+                document.getElementById('questionTextDisplay').innerText = "Belgilangan filtrlar bo'yicha metodika savoli topilmadi. Qidiruv so'zini tekshiring.";
+                document.getElementById('questionIndexBadge').innerText = "SAVOL 0";
+                document.getElementById('questionSourceBadge').innerText = "";
+                container.innerHTML = `
+                    <div class="p-6 text-center text-slate-400 dark:text-slate-500 font-bold border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl bg-white/10">
+                        Natija topilmadi.
+                    </div>`;
+                explanationCard.style.display = 'none';
+                return;
+            }
+
+            const current = activeQuestions[currentIndex];
+            
+            // Set Badge Texts
+            document.getElementById('questionIndexBadge').innerText = `SAVOL ${current.id} (${currentIndex + 1} / ${activeQuestions.length})`;
+            
+            let catName = "Hujum turlari";
+            if (current.cat === 'cryptography') catName = "Kriptografiya & Shifrlash";
+            if (current.cat === 'networks') catName = "Tarmoq xavfsizligi";
+            if (current.cat === 'legal') catName = "Huquqiy hujjatlar";
+            document.getElementById('questionSourceBadge').innerText = catName;
+
+            document.getElementById('questionTextDisplay').innerText = current.q;
+
+            // Bookmark status
+            const bookmarkBtn = document.getElementById('bookmarkBtn');
+            if (bookmarkedQuestionIds.includes(current.id)) {
+                bookmarkBtn.className = "w-9 h-9 flex items-center justify-center rounded-xl hover:bg-white/50 dark:hover:bg-slate-800/40 text-amber-500 transition-all active:scale-90";
+            } else {
+                bookmarkBtn.className = "w-9 h-9 flex items-center justify-center rounded-xl hover:bg-white/50 dark:hover:bg-slate-800/40 text-slate-400 dark:text-slate-500 transition-all active:scale-90";
+            }
+
+            container.innerHTML = "";
+            explanationCard.style.display = 'none';
+
+            const studyAns = studyResults[current.id];
+            const examAns = examAnswers[current.id];
+
+            // Shuffled options renders
+            current.options.forEach((opt, idx) => {
+                let charLabel = 'A';
+                if (idx === 1) charLabel = 'B';
+                if (idx === 2) charLabel = 'C';
+                if (idx === 3) charLabel = 'D';
+                
+                const button = document.createElement('button');
+                button.className = "w-full p-4 rounded-2xl text-left border text-xs sm:text-sm font-bold transition-all flex items-center justify-between gap-3 active:scale-[0.99] glass-card hover:border-slate-400 dark:hover:border-slate-600 text-slate-800 dark:text-slate-200";
+                
+                button.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-xl bg-slate-200/50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center font-extrabold shrink-0 shadow-sm text-xs border border-white/20">
+                            ${charLabel}
+                        </span>
+                        <span class="leading-snug font-semibold">${opt}</span>
+                    </div>
+                `;
+
+                if (quizMode === 'study') {
+                    if (studyAns) {
+                        button.disabled = true;
+                        if (opt === current.answer) {
+                            button.className = "w-full p-4 rounded-2xl text-left border text-xs sm:text-sm font-bold transition-all flex items-center justify-between gap-3 active:scale-[0.99] border-emerald-500 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300";
+                            button.innerHTML += `<span class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] shadow"><i class="fa-solid fa-check"></i></span>`;
+                        } else if (opt === studyAns.selectedOption) {
+                            button.className = "w-full p-4 rounded-2xl text-left border text-xs sm:text-sm font-bold transition-all flex items-center justify-between gap-3 active:scale-[0.99] border-rose-500 bg-rose-500/10 text-rose-800 dark:text-rose-300";
+                            button.innerHTML += `<span class="w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] shadow"><i class="fa-solid fa-xmark"></i></span>`;
+                        } else {
+                            button.className = "w-full p-4 rounded-2xl text-left border text-xs sm:text-sm font-bold transition-all flex items-center justify-between gap-3 active:scale-[0.99] border-slate-200/20 dark:border-slate-800/20 opacity-50";
+                        }
+                    } else {
+                        button.onclick = () => selectStudyOption(current.id, opt);
+                    }
+                } else {
+                    // Exam view styles
+                    if (examAns === opt) {
+                        button.className = "w-full p-4 rounded-2xl text-left border text-xs sm:text-sm font-bold transition-all flex items-center justify-between gap-3 active:scale-[0.99] border-amber-500 bg-amber-500/10 text-amber-800 dark:text-amber-300 shadow-sm";
+                        button.innerHTML += `<span class="w-5 h-5 rounded-full bg-amber-500 text-white flex items-center justify-center text-[10px] shadow"><i class="fa-solid fa-check-double"></i></span>`;
+                    }
+                    button.onclick = () => selectExamOption(current.id, opt);
+                }
+
+                container.appendChild(button);
+            });
+
+            if (quizMode === 'study' && studyAns) {
+                explanationCard.style.display = 'flex';
+                document.getElementById('explanationTextDisplay').innerText = current.explain;
+            }
+        }
+
+        // Render Map
+        function renderQuestionMap() {
+            const container = document.getElementById('questionsMapContainer');
+            container.innerHTML = "";
+
+            activeQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "h-9 rounded-xl font-black text-xs transition-all flex items-center justify-center active:scale-90 shadow-sm";
+                btn.innerText = q.id;
+
+                const isCurrent = idx === currentIndex;
+                const studyAns = studyResults[q.id];
+                const examAns = examAnswers[q.id];
+
+                if (isCurrent) {
+                    btn.classList.add('ring-2', 'ring-indigo-400', 'scale-105', 'z-10');
+                }
+
+                if (quizMode === 'study') {
+                    if (studyAns) {
+                        if (studyAns.correct) {
+                            btn.classList.add('bg-emerald-500', 'text-white', 'hover:bg-emerald-600');
+                        } else {
+                            btn.classList.add('bg-rose-500', 'text-white', 'hover:bg-rose-600');
+                        }
+                    } else {
+                        btn.classList.add('bg-white/45', 'dark:bg-slate-800/30', 'text-slate-700', 'dark:text-slate-300', 'hover:bg-white/70', 'dark:hover:bg-slate-700/60');
+                    }
+                } else {
+                    if (examAns) {
+                        btn.classList.add('bg-amber-500', 'text-white', 'hover:bg-amber-600');
+                    } else {
+                        btn.classList.add('bg-white/45', 'dark:bg-slate-800/30', 'text-slate-700', 'dark:text-slate-300', 'hover:bg-white/70', 'dark:hover:bg-slate-700/60');
+                    }
+                }
+
+                btn.onclick = () => {
+                    currentIndex = idx;
+                    renderQuiz();
+                    renderQuestionMap();
+                }
+
+                container.appendChild(btn);
+            });
+        }
+
+        // Selection Action Handler
+        function selectStudyOption(qId, selectedOpt) {
+            const q = rawQuestionsData.find(item => item.id === qId);
+            const isCorrect = q.answer === selectedOpt;
+            studyResults[qId] = {
+                correct: isCorrect,
+                selectedOption: selectedOpt
+            };
+
+            playQuizSound(isCorrect ? 'correct' : 'wrong');
+            
+            if (isCorrect) {
+                updateAIAvatarExpression('happy');
+                speakAIVatar("Ajoyib! To'g'ri topdingiz. Kiber-himoyaga hissangizni qo'shdingiz!");
+            } else {
+                updateAIAvatarExpression('sad');
+                speakAIVatar("Afsus, bu javob noto'g'ri. Tushuntirish darchasidagi qoidani qaytadan o'qib chiqing.");
+            }
+
+            saveStateToLocalStorage();
+            updateStats();
+            renderQuiz();
+            renderQuestionMap();
+        }
+
+        // Exam Mode Option Selector
+        function selectExamOption(qId, selectedOpt) {
+            examAnswers[qId] = selectedOpt;
+            updateStats();
+            renderQuiz();
+            renderQuestionMap();
+        }
+
+        // Metrics calculations
+        function updateStats() {
+            let correct = 0;
+            let wrong = 0;
+            let totalAnswered = 0;
+
+            if (quizMode === 'study') {
+                rawQuestionsData.forEach(q => {
+                    if (studyResults[q.id]) {
+                        totalAnswered++;
+                        if (studyResults[q.id].correct) correct++;
+                        else wrong++;
+                    }
+                });
+            } else {
+                rawQuestionsData.forEach(q => {
+                    if (examAnswers[q.id]) {
+                        totalAnswered++;
+                        if (examAnswers[q.id] === q.answer) correct++;
+                        else wrong++;
+                    }
+                });
+            }
+
+            document.getElementById('correctCountText').innerText = correct;
+            document.getElementById('wrongCountText').innerText = wrong;
+            document.getElementById('answeredRatioText').innerText = `Yechildi: ${totalAnswered} / ${rawQuestionsData.length}`;
+            
+            const percent = totalAnswered > 0 ? Math.round((totalAnswered / rawQuestionsData.length) * 100) : 0;
+            document.getElementById('progressBarPercentage').innerText = `${percent}%`;
+            document.getElementById('progressBarFill').style.width = `${percent}%`;
+
+            document.getElementById('bookmarkCountText').innerText = bookmarkedQuestionIds.length;
+        }
+
+        // Prev & Next navigation
+        function navigateToQuestion(direction) {
+            if (activeQuestions.length === 0) return;
+            currentIndex += direction;
+            if (currentIndex < 0) currentIndex = activeQuestions.length - 1;
+            if (currentIndex >= activeQuestions.length) currentIndex = 0;
+            renderQuiz();
+            renderQuestionMap();
+        }
+
+        // Toggle bookmarks (Yulduzcha)
+        function toggleBookmarkActiveQuestion() {
+            if (activeQuestions.length === 0) return;
+            const current = activeQuestions[currentIndex];
+            const idxInBookmarks = bookmarkedQuestionIds.indexOf(current.id);
+
+            if (idxInBookmarks > -1) {
+                bookmarkedQuestionIds.splice(idxInBookmarks, 1);
+            } else {
+                bookmarkedQuestionIds.push(current.id);
+            }
+
+            saveStateToLocalStorage();
+            renderQuiz();
+            updateStats();
+        }
+
+        // Clears current state (Tozalash)
+        function resetQuizState() {
+            const confirmReset = confirm("Barcha belgilangan test natijalarini tozalab yuborishni xohlaysizmi?");
+            if (confirmReset) {
+                studyResults = {};
+                examAnswers = {};
+                try {
+                    localStorage.removeItem('sec_study_results');
+                } catch (e) {}
+                updateStats();
+                renderQuiz();
+                renderQuestionMap();
+                speakAIVatar("Barcha natijalar tozalandi! Qaytadan kiber-test sinovlarini topshirishingiz mumkin.");
+            }
+        }
+
+        // Finish exam prompt inside modal dialog
+        function finishExamPrompt() {
+            const answeredCount = Object.keys(examAnswers).length;
+            const confirmed = confirm(`Jami ${rawQuestionsData.length} ta savoldan ${answeredCount} tasiga javob berdingiz. Imtihonni topshirishni tasdiqlaysizmi?`);
+            if (confirmed) {
+                finishExam();
+            }
+        }
+
+        function finishExam() {
+            clearInterval(examTimerInterval);
+            
+            let correct = 0;
+            let wrong = 0;
+            rawQuestionsData.forEach(q => {
+                const ans = examAnswers[q.id];
+                if (ans) {
+                    if (ans === q.answer) correct++;
+                    else wrong++;
+                }
+            });
+
+            const total = rawQuestionsData.length;
+            const percent = Math.round((correct / total) * 100);
+
+            // Populate Modal values
+            document.getElementById('modalTotalAnswered').innerText = Object.keys(examAnswers).length;
+            document.getElementById('modalCorrect').innerText = correct;
+            document.getElementById('modalIncorrect').innerText = wrong;
+            document.getElementById('modalPercentText').innerText = `Himoyalanganlik ko'rsatkichi: ${percent}%`;
+            document.getElementById('modalPercentBar').style.width = `${percent}%`;
+
+            let gradingText = "";
+            if (percent >= 86) {
+                gradingText = "A'LO! Axborot xavfsizligi sohasidan mukammal bilimlarga egasiz. Barcha kiber-xavfsizlik normalari va himoya modellarini professional darajada bilishingiz tasdiqlandi!";
+                updateAIAvatarExpression('happy');
+            } else if (percent >= 71) {
+                gradingText = "YAXSHI. Savollarning katta qismiga o'rinli javob berdingiz. Kriptografiya va tarmoq segmentatsiyasini yaxshi o'zlashtirgansiz.";
+                updateAIAvatarExpression('smile');
+            } else if (percent >= 55) {
+                gradingText = "QONIQLARLI. O'tish chegarasidan o'tdingiz. Ammo qonunchilik va hujjatlar bilan bog'liq bo'limlarni takrorlash foydadan xoli bo'lmaydi.";
+                updateAIAvatarExpression('focus');
+            } else {
+                gradingText = "QONIQARSIZ. Afsuski, yetarli natija qayd etilmadi. O'rganish rejimiga qaytib, har bir savol tushuntirishi ustida qayta ishlang.";
+                updateAIAvatarExpression('sad');
+            }
+            document.getElementById('modalGradeText').innerText = gradingText;
+
+            // Show results modal
+            document.getElementById('examResultModal').classList.remove('hidden');
+        }
+
+        function reviewExamAnswers() {
+            rawQuestionsData.forEach(q => {
+                const ans = examAnswers[q.id];
+                if (ans) {
+                    studyResults[q.id] = {
+                        correct: ans === q.answer,
+                        selectedOption: ans
+                    };
+                }
+            });
+            saveStateToLocalStorage();
+            document.getElementById('examResultModal').classList.add('hidden');
+            changeQuizMode('study');
+        }
+
+        function closeModalAndReset() {
+            document.getElementById('examResultModal').classList.add('hidden');
+            studyResults = {};
+            examAnswers = {};
+            try {
+                localStorage.removeItem('sec_study_results');
+            } catch (e) {}
+            changeQuizMode('study');
+        }
+
+        // Theme management - Default to light mode as requested
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                try {
+                    localStorage.setItem('theme', 'light');
+                } catch (e) {}
+            } else {
+                html.classList.add('dark');
+                try {
+                    localStorage.setItem('theme', 'dark');
+                } catch (e) {}
+            }
+            updateThemeToggleButton();
+        }
+
+        function updateThemeToggleButton() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            if (html.classList.contains('dark')) {
+                icon.className = "fa-solid fa-sun text-amber-400";
+            } else {
+                icon.className = "fa-solid fa-moon text-slate-700";
+            }
+        }
+
+        // Web Audio API Synthesizer (Tovush effektlari)
+        let audioCtx = null;
+        function playQuizSound(type) {
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) {
+                        audioCtx = new AudioContextClass();
+                    }
+                }
+                if (!audioCtx) return;
+
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08); // E5
+                    osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.16); // G5
+                    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.35);
+                } else if (type === 'wrong') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(196.00, audioCtx.currentTime); // G3
+                    osc.frequency.setValueAtTime(146.83, audioCtx.currentTime + 0.12); // D3
+                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + 0.45);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.45);
+                }
+            } catch (err) {
+                // Ignore silently
+            }
+        }
+
+        // AI Assistant expressions
+        function updateAIAvatarExpression(mood) {
+            const mouth = document.getElementById('robotMouth');
+            const leftEye = document.getElementById('leftEye');
+            const rightEye = document.getElementById('rightEye');
+            
+            if (mood === 'happy') {
+                mouth.setAttribute('d', 'M 35 55 Q 50 70 65 55'); // Big Smile
+                leftEye.setAttribute('cy', '43');
+                rightEye.setAttribute('cy', '43');
+            } else if (mood === 'sad') {
+                mouth.setAttribute('d', 'M 35 65 Q 50 50 65 65'); // Sad mouth
+                leftEye.setAttribute('cy', '47');
+                rightEye.setAttribute('cy', '47');
+            } else if (mood === 'focus') {
+                mouth.setAttribute('d', 'M 40 60 L 60 60'); // Straight line mouth
+                leftEye.setAttribute('cy', '45');
+                rightEye.setAttribute('cy', '45');
+            } else {
+                mouth.setAttribute('d', 'M 40 58 Q 50 64 60 58'); // Standard soft smile
+                leftEye.setAttribute('cy', '45');
+                rightEye.setAttribute('cy', '45');
+            }
+        }
+
+        function speakAIVatar(text) {
+            document.getElementById('aiSpeechText').innerText = `"${text}"`;
+        }
+
+        // Interactive Whiteboard logic
+        let canvas = null;
+        let ctx = null;
+        let isDrawing = false;
+        let drawColor = '#6366f1';
+        let brushSize = 3;
+
+        function initScratchpad() {
+            canvas = document.getElementById('scratchpadCanvas');
+            ctx = canvas.getContext('2d');
+            
+            // Set scale size
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            // Desktop events
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+
+            // Mobile events
+            canvas.addEventListener('touchstart', startDrawingMobile, { passive: false });
+            canvas.addEventListener('touchmove', drawMobile, { passive: false });
+            canvas.addEventListener('touchend', stopDrawing);
+
+            document.getElementById('brushSizeSlider').addEventListener('input', function(e) {
+                brushSize = e.target.value;
+            });
+        }
+
+        function resizeCanvas() {
+            const rect = canvas.parentNode.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            clearScratchpadSilently();
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            document.getElementById('scratchpadHint').classList.add('hidden');
+            ctx.beginPath();
+            ctx.moveTo(e.offsetX, e.offsetY);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            ctx.lineWidth = brushSize;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = drawColor;
+            ctx.lineTo(e.offsetX, e.offsetY);
+            ctx.stroke();
+        }
+
+        function startDrawingMobile(e) {
+            e.preventDefault();
+            isDrawing = true;
+            document.getElementById('scratchpadHint').classList.add('hidden');
+            const rect = canvas.getBoundingClientRect();
+            const touch = e.touches[0];
+            ctx.beginPath();
+            ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+        }
+
+        function drawMobile(e) {
+            if (!isDrawing) return;
+            e.preventDefault();
+            const rect = canvas.getBoundingClientRect();
+            const touch = e.touches[0];
+            ctx.lineWidth = brushSize;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = drawColor;
+            ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+            ctx.stroke();
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+            ctx.closePath();
+        }
+
+        function clearScratchpad() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            document.getElementById('scratchpadHint').classList.remove('hidden');
+        }
+
+        function clearScratchpadSilently() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function setScratchpadColor(color) {
+            const isDark = document.documentElement.classList.contains('dark');
+            if (color === 'eraser') {
+                drawColor = isDark ? '#090d16' : '#ffffff';
+                document.getElementById('eraseColorBtn').classList.add('bg-indigo-200');
+            } else {
+                drawColor = color;
+                document.getElementById('eraseColorBtn').classList.remove('bg-indigo-200');
+            }
+        }
+
+        // Initial setup - default to light mode on boot
+        try {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        } catch (e) {
+            document.documentElement.classList.remove('dark');
+        }
+
+        window.onload = function() {
+            updateThemeToggleButton();
+            loadStateFromLocalStorage();
+            initializeQuestions();
+            filterQuestions(); 
+            initScratchpad();
+        }
+    </script>
+</body>
+</html>
